@@ -1,4 +1,10 @@
-# Local candidate validation · 2026-11-03
+# Package validation
+
+## 0.1.0rc2 installed package
+
+The release checks use Python 3.11, PyTorch 2.8.0 and NumPy 2.2.6 on macOS arm64 CPU. They cover wheel and source builds, core source hashes, installed-package tests, all three synthetic CPU backends and the public save/resume commands. The release attachment `release-validation.json` records the observed results. GPU results in the bilingual benchmark pages are archival.
+
+## 0.1.0rc1 historical validation
 
 Environment: Python 3.11, PyTorch 2.8.0, NumPy 2.2.6, macOS arm64, CPU. Dependencies installed into a new isolated virtual environment. No GPU experiments were executed.
 

@@ -11,5 +11,5 @@ keywords:
   - finite precision
   - residual correction
 license: Apache-2.0
-version: 0.1.0rc1
+version: 0.1.0rc2
 repository-code: "https://github.com/Hldao/hui-reversible-research"

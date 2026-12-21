@@ -1,8 +1,14 @@
-# Hui 0.1.0rc1 — research pre-release
+# Hui 0.1.0rc2 — research pre-release
 
-Version: 0.1.0rc1. License: Apache-2.0. Project/report attribution: WKK Lab.
+Version: 0.1.0rc2. License: Apache-2.0. Project/report attribution: WKK Lab.
 
 Hui provides a research implementation of hybrid reversible causal-language-model training. WKK Lab provides a research snapshot of the implementation, documentation and experimental boundaries; the selected project terms are in `LICENSE`, with attribution information in `NOTICE`.
+
+## New in 0.1.0rc2
+
+- A bilingual GPU benchmark entry point with a 16-run reproduction matrix from four physical RTX 5090 devices. Each 124M run trained for 8,192 tokens.
+- A clearly identified A800 comparison against full activation checkpointing and a link to the underlying measurements.
+- Fresh installed-package CPU checks for this pre-release.
 
 ## Included
 

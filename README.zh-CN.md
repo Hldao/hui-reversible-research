@@ -1,6 +1,6 @@
 # 洄 · 可逆训练研究实现
 
-**研究预发布版本：0.1.0rc1 · Apache-2.0。**
+**研究预发布版本：0.1.0rc2 · Apache-2.0。**
 
 洄是一个面向显存受限因果语言模型训练的研究实现。它研究的问题是：在可逆残差块中保存 INT8 逆残差校正，能不能减少激活存储，同时让反向计算保持足够的数值保真。
 
@@ -48,6 +48,10 @@
 - N2 训练目前要求可逆块内所有参数保持可训练；
 - 通用预训练权重转换和 LoRA/PEFT 不在本候选范围内；
 - 技术报告是工作稿，不是同行评审论文。
+
+## GPU 基准和跨设备复现
+
+历史 124M 实验在四张 RTX 5090 上完成了 16 次短程运行，每次 8,192 个训练 token。同一训练路径的最终验证 NLL 在四张卡上的记录一致。[中文实验结果](RESULTS.zh-CN.md)给出了逐次数据，以及 A800 上 N2 与完整激活检查点的同条件对照。
 
 ## 安装与体验
 
@@ -109,6 +113,6 @@ python tools/verify_sources.py
 
 没有复制权重、语料、凭据、部署配置或历史 Git。项目采用 Apache-2.0，代码来源说明和验证范围已随本版记录，见 [发布状态](RELEASE_STATUS.md)。
 
-研究预发布版本：`0.1.0rc1`；集体署名：**WKK 实验室（WKK Lab）**。参见 [引用信息](CITATION.cff)、[第三方归属说明](THIRD_PARTY_NOTICES.md)、[发布说明](RELEASE_NOTES.md) 与 [源码来源](docs/SOURCE_PROVENANCE.md)。项目许可见 [LICENSE](LICENSE)，归属说明见 [NOTICE](NOTICE)；本版是研究快照，不代表生产训练框架或历史 GPU 实验的完整复现。
+研究预发布版本：`0.1.0rc2`；集体署名：**WKK 实验室（WKK Lab）**。参见 [引用信息](CITATION.cff)、[第三方归属说明](THIRD_PARTY_NOTICES.md)、[发布说明](RELEASE_NOTES.md) 与 [源码来源](docs/SOURCE_PROVENANCE.md)。项目许可见 [LICENSE](LICENSE)，归属说明见 [NOTICE](NOTICE)；本版是研究快照，不代表生产训练框架或历史 GPU 实验的完整复现。
 
-技术报告：[英文 PDF](paper/build/manuscript.pdf) · [中文全文](paper/中文完整译稿.md)；均为工作稿，未声称经过同行评审。[版本与下载](https://github.com/Hldao/hui-reversible-research/releases/tag/v0.1.0-rc1)。
+技术报告：[英文 PDF](paper/build/manuscript.pdf) · [中文全文](paper/中文完整译稿.md)；均为工作稿，未声称经过同行评审。[版本与下载](https://github.com/Hldao/hui-reversible-research/releases/tag/v0.1.0-rc2)。

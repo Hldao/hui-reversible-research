@@ -1,8 +1,23 @@
-# Hui results and evidence map
+# Hui reversible Transformer GPU benchmarks
 
 This page is the short guide to what the public release can support. The full numeric records remain in [`paper/data/audited-results.json`](paper/data/audited-results.json), [`paper/data/a800-results.json`](paper/data/a800-results.json), and [`paper/data/extended-audit.json`](paper/data/extended-audit.json).
 
-## Main evidence
+[中文实验结果](RESULTS.zh-CN.md)
+
+## Can reversible training reproduce across RTX 5090 devices?
+
+The archived 124M Phase 1 experiment ran four arms on each of four distinct RTX 5090 GPUs. All 16 runs completed 8,192 training tokens, with sequence length 512, batch size 2, eight optimizer steps, seed 7 and frozen commit `b68f29e06f7d9807d4ababec32a6f16d423c8d00`. Final validation NLL matched across devices within each arm.
+
+| Arm | Training path | Final validation NLL |
+| --- | --- | ---: |
+| B | Standard Transformer with activation checkpointing | 10.641054 |
+| C | Hybrid75 with ordinary backward | 10.549279 |
+| D | Hybrid75 with reversible reconstruction and checkpointing on standard layers | 10.549239 |
+| H | Hybrid75 with FP32 inverse reconstruction | 10.549239 |
+
+The [per-run reproduction matrix](paper/data/rtx5090-phase1-reproduction.csv) lists anonymized devices, training configuration, final validation NLL and source metrics SHA-256. All 16 archived metrics files were rehashed against their run manifests for this release. This evidence covers short-run repeatability on distinct GPUs of the same model. The N2 50M-token study has its own protocol.
+
+## N2 fidelity and activation-checkpoint benchmarks
 
 ### 1. Finite-precision reconstruction
 
@@ -21,7 +36,7 @@ The Phase D continuation used a 1.346B-parameter model, about 50M tokens, and fo
 
 The 43.2% memory figure belongs to this archived comparison against the saved-activation exact reference path. It must not be described as a 43.2% reduction versus full checkpointing.
 
-### 3. Strong resource baseline
+### 3. Does N2 beat full activation checkpointing on A800?
 
 The A800 resource probe compared N2 with full exact checkpointing using eager PyTorch Flash SDPA.
 

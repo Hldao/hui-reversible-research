@@ -1,10 +1,10 @@
 # Evidence and interpretation boundaries
 
-The following historical results are evidence references, not results produced by this candidate's tiny demo. Archive availability and numerical claims were checked during the 2026-11-03 audit; large checkpoint contents were not rehashed in that audit.
+The historical GPU evidence and the CPU demo have different scopes. See the [four-GPU reproduction matrix](../paper/data/rtx5090-phase1-reproduction.csv). Archive availability and numerical claims were checked during the 2026-11-03 audit; large checkpoint contents were not rehashed in that audit.
 
 | Evidence | Scope | Appropriate conclusion |
 |---|---|---|
-| Partner-side `124m-phase1`, commit `b68f29e06f7d9807d4ababec32a6f16d423c8d00` | Two recorded GPU identities; B/C/D/H; 8 runs; 8,192 tokens per run; metrics hashes verified | Historical clean-checkout short-run reproducibility; not N2/50M replication |
+| Partner-side `124m-phase1`, commit `b68f29e06f7d9807d4ababec32a6f16d423c8d00` | Four RTX 5090 GPU identities; B/C/D/H; 16 runs; 8,192 tokens per run; all metrics hashes verified against archived manifests | Historical clean-checkout short-run reproducibility; not N2/50M replication |
 | Phase N, 2026-08-08 | 36 exact checkpoints, 8 offsets, four candidates | N2 was the only candidate passing all registered direct fidelity gates |
 | Phase D, 2026-08-08 | 1.3B, seq512, batch8, 50M tokens, four seeds, RTX 5090 | N2 passed internal engineering quality tolerances and numerical gates; four seeds do not establish statistical noninferiority at +0.005 |
 | Phase D matched throughput adjudication | Paired N1/N2 timing windows | N2 retained about 84.2% of raw-reconstruction throughput; this is not a comparison with full checkpointing |

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hui-reversible-research"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Research implementation of residual-corrected reversible language-model training"
 authors = [{name = "WKK Lab"}]
 readme = "README.md"

@@ -1,6 +1,6 @@
 # Hui · Reversible Training Research
 
-**Research pre-release · 0.1.0rc1 · Apache-2.0.** 中文说明见 [README.zh-CN.md](README.zh-CN.md).
+**Research pre-release · 0.1.0rc2 · Apache-2.0.** 中文说明见 [README.zh-CN.md](README.zh-CN.md).
 
 Hui is a research implementation for memory-constrained causal-language-model training. It studies whether an INT8 correction for reversible residual blocks can reduce activation storage while keeping backward computations numerically close to a reference path.
 
@@ -21,7 +21,9 @@ Hui is intended for researchers and engineers who want to:
 
 It is a research instrument and a starting point for new backends. It is not a drop-in Llama/Qwen checkpoint converter, a production training framework, or a claim that N2 is faster or smaller in every setting.
 
-## Evidence at a glance
+## GPU benchmarks and reproducibility
+
+The archived 124M experiment completed 16 short runs on four physical RTX 5090 GPUs. Each of the four training paths recorded the same final validation NLL across devices after 8,192 training tokens per run. See the [GPU results](RESULTS.md), [per-run reproduction matrix](paper/data/rtx5090-phase1-reproduction.csv), and [中文实验结果](RESULTS.zh-CN.md).
 
 The historical evidence and its boundaries are collected in [RESULTS.md](RESULTS.md), [the audited data](paper/data/audited-results.json), and [the A800 resource comparison](paper/data/a800-results.json).
 
@@ -115,8 +117,8 @@ This is a research pre-release, not a production training framework. See [releas
 
 - [English technical report](paper/build/manuscript.pdf) (working draft, not peer reviewed)
 - [Full Chinese report](paper/中文完整译稿.md)
-- [Versioned release artifacts](https://github.com/Hldao/hui-reversible-research/releases/tag/v0.1.0-rc1)
+- [Versioned release artifacts](https://github.com/Hldao/hui-reversible-research/releases/tag/v0.1.0-rc2)
 
 Project/report attribution: **WKK Lab**. See [citation metadata](CITATION.cff), [license](LICENSE), [notices](NOTICE), and [third-party attribution](THIRD_PARTY_NOTICES.md).
 
-This first release is a research snapshot. Issues and reproducible corrections are welcome; no response-time or ongoing GPU support commitment is made.
+This pre-release is a research snapshot. Issues and reproducible corrections are welcome; no response-time or ongoing GPU support commitment is made.
